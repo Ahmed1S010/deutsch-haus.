@@ -22,3 +22,6 @@ index.html بيحمّل: app1 → app2 → app2b → app3 → app4 → app5 → 
 ## الأمان
 - مفيش أي مفتاح سري هنا. مفتاح Supabase ده publishable، والجدول مقفول ومحدش يوصله غير من الدالتين dh_load و dh_save.
 - مفتاح Gemini بتاع المدرّس الذكي بيتحفظ في متصفحك بس، ومش بيتكتب في الكود.
+
+## النشر
+أي push على main بيتنشر لوحده على Vercel (deutsch-haus.vercel.app).
