@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دويتش هاوس</title>
+<meta name="claude:search" content="موقع واحد شامل لتعلم الألماني من الصفر بشرح عربي مصري: منهج A1 إلى A2 على شكل خط مترو، دروس بكلمات مصورة وصوت، تمارين تفاعلية، مراجعة ذكية بالتكرار المتباعد، إملاء وأرقام، نطق بالميكروفون، حوارات تمثيلية، كتابة مع تصحيح، قواعد ومصرّف أفعال، لعبة der die das، امتحان شهري وتجهيز Goethe، ودليل الحياة والشغل في ألمانيا مع تقرير أسبوعي. شبه Duolingo وAnki وBabbel في مكان واحد.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#08367d"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مدرّب صاحبك، بيشجع ومباشر، كل حاجة بمثال وصوت وبالمصري.
+   IDEA: شبكة مترو برلين (U-Bahn): المنهج خط مترو، كل درس محطة، والقطر واقف عندك.
+   PICTURE: خريطة الخط فوق في "النهارده" والقطر عند محطتك، وتحتها خطة اليوم المتولدة لوحدها.
+   COLOUR and TYPE: أزرق U-Bahn مسيطر، أبيض، أحمر للإنجاز، أصفر للنجوم. Readex Pro + IBM Plex Sans Arabic.
+   LAYOUT: شريط أزرق بالإحصاءات والتبويبات، عمود واحد واسع، كروت شبكة، جلسات تمارين في وسط الشاشة. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#081226);--panel:light-dark(#fff,#0f1d3a);--ink:light-dark(#141821,#e8eefa);--mut:light-dark(#5b6476,#97a3bd);--line:light-dark(#dfe5ef,#21345d);--blue:#0a4aa6;--deep:light-dark(#08367d,#0b2754);--red:#e2001a;--gold:#ffcc00;--ok:#138a4a;--okbg:light-dark(#e5f6ec,#0d2e1f);--badbg:light-dark(#fde8ea,#3a1016);--blt:light-dark(#0a4aa6,#8fb8ff);--soft:light-dark(#eaf0fb,#13254a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro",sans-serif;line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(24px,3.4vw,34px)}h2{font-size:clamp(21px,2.6vw,27px)}h3{font-size:17px}
+p{margin:.3em 0 .8em}a{color:var(--blt)}
+.flag{height:5px;background:linear-gradient(90deg,#111 33%,var(--red) 33% 66%,var(--gold) 66%)}
+header{background:var(--deep);color:#fff;padding:16px max(4vw,14px) 0}
+.top{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.top p{color:#c9d8fb;margin:0;font-size:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:5px 12px;text-align:center;min-width:74px}
+.stat b{display:block;font:700 21px "Readex Pro";white-space:nowrap}.stat span{font-size:12.5px;color:#c9d8fb}
+.stat.fire b{color:var(--gold)}
+nav{max-width:1180px;margin:12px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;color:#d7e3ff;text-decoration:none;padding:9px 13px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px;font-size:15px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a i{font-style:normal;background:var(--red);color:#fff;border-radius:9px;font-size:12px;padding:0 6px;line-height:18px}
+main{max-width:1180px;margin:auto;padding:20px max(4vw,14px) 70px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+@media(max-width:820px){.g2{grid-template-columns:1fr}}
+button,.btn{font:600 15px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.1)}button:disabled{opacity:.45;cursor:default}
+button.gh,.btn.gh{background:var(--soft);color:var(--blt)}button.red{background:var(--red)}button.ok{background:var(--ok)}
+button.ic{width:44px;padding:0;flex:none}button svg{width:20px;height:20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea,select{font:16px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:150px;line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{color:var(--mut);font-size:14px}.ltr{direction:ltr;unicode-bidi:isolate}
+.de{font:700 19px "Readex Pro",sans-serif;color:var(--blt);direction:ltr;unicode-bidi:isolate}
+.pr{color:var(--red);font-weight:600}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:6px;transition:width .4s}
+.bar.b i{background:var(--blue)}
+.pill{display:inline-block;padding:1px 10px;border-radius:20px;background:var(--soft);color:var(--blt);font-size:13px;font-weight:600;white-space:nowrap}
+.art{display:inline-block;font:700 13px "Readex Pro";padding:0 7px;border-radius:7px;color:#fff;margin-inline-end:6px;vertical-align:2px}
+.art.der{background:#0a4aa6}.art.die{background:#e2001a}.art.das{background:#138a4a}
+svg.pic{width:46px;height:46px;flex:none}
+/* metro hero */
+.metro{background:var(--deep);color:#fff;border:0;overflow:hidden}
+.metro h2{color:#fff}.metro .note{color:#c9d8fb}
+.fig{position:relative;height:170px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#c9d8fb}.legend b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+/* plan */
+.plan{display:grid;gap:8px}
+.step{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.step.done{background:var(--okbg);border-color:transparent}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--blt);display:grid;place-items:center;font:700 15px "Readex Pro"}
+.step.done .n{background:var(--ok);color:#fff}
+.step div{flex:1}.step small{display:block;color:var(--mut);font-size:13.5px}
+/* lessons */
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.unit{text-align:start;display:block;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:96px}
+.unit b{display:block;font:700 16px "Readex Pro"}.unit small{color:var(--mut)}
+.unit.cur{border-color:var(--red)}.unit.ok{border-color:var(--ok)}
+.unit .lv{float:left}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.w{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:2px;position:relative}
+.w .row{margin-top:4px}
+/* session */
+.sess{max-width:720px;margin:auto}
+.qbox{min-height:210px;display:grid;align-content:start;gap:12px;padding:8px 0}
+.qp{font:700 22px "Readex Pro";text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.opt{background:var(--panel);color:var(--ink);border:2px solid var(--line);min-height:56px;font-size:17px;justify-content:flex-start;text-align:start;padding:8px 14px}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--red);background:var(--badbg)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px;border-bottom:2px dashed var(--line);direction:ltr}
+.tile{background:var(--panel);color:var(--ink);border:2px solid var(--line);min-height:44px;font:600 17px "IBM Plex Sans Arabic";direction:ltr}
+.fb{border-radius:14px;padding:12px 16px;margin-top:10px;display:none}
+.fb.on{display:block}.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+/* srs */
+.flash{text-align:center;padding:30px 16px;border:2px solid var(--line);border-radius:20px;min-height:230px;display:grid;place-content:center;gap:8px}
+.flash .de{font-size:clamp(26px,5vw,38px)}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.grade button{flex-direction:column;gap:0;line-height:1.3;padding:6px}.grade small{font-weight:400;font-size:12.5px;opacity:.9}
+/* lists */
+.vid{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.vid:hover{border-color:var(--blue)}.vid small{display:block;color:var(--mut);font-size:13.5px}
+.pl{flex:none;width:42px;height:42px;border-radius:12px;background:var(--red);display:grid;place-items:center}
+.msgs{display:grid;gap:8px;max-height:420px;overflow:auto;padding:4px}
+.msg{max-width:85%;padding:9px 13px;border-radius:16px;background:var(--soft)}
+.msg.me{justify-self:end;background:var(--blue);color:#fff}.msg.me .de{color:#fff}
+table{border-collapse:collapse;width:100%}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:14px;color:var(--mut);font-weight:600}td.de{font-size:16px}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.kp div{background:var(--soft);border-radius:14px;padding:10px 14px}.kp b{display:block;font:700 24px "Readex Pro";color:var(--blt)}.kp span{font-size:13.5px;color:var(--mut)}
+.heat{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;max-width:520px;direction:ltr}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--soft)}.heat i.l1{background:#9cc0f5}.heat i.l2{background:#3b7be0}.heat i.l3{background:var(--blue)}.heat i.td{outline:2px solid var(--red)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;direction:ltr;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut)}
+.bars i{display:block;width:100%;background:var(--blue);border-radius:5px 5px 0 0;min-height:2px}.bars i.g{background:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.badge{border:1px dashed var(--line);border-radius:14px;padding:10px;opacity:.5;font-size:14px}.badge.on{opacity:1;border:2px solid var(--gold);background:light-dark(#fffbe6,#2a2508)}
+.badge b{display:block;font-family:"Readex Pro"}
+details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600;min-height:28px}
+.chk{display:flex;gap:8px;align-items:center;padding:3px 0}.chk.on{color:var(--ok);font-weight:600}
+.big{font:700 clamp(30px,6vw,48px) "Readex Pro";color:var(--blt)}
+.timeline{display:grid;gap:0}
+.tl{display:grid;grid-template-columns:90px 22px 1fr;gap:10px;align-items:start}
+.tl .t{font:700 14px "Readex Pro";color:var(--red);text-align:end;padding-top:2px}
+.tl .dot{width:16px;height:16px;border-radius:50%;background:var(--blue);margin:5px auto 0;box-shadow:0 0 0 4px var(--soft)}
+.tl .c{padding-bottom:16px;border-inline-start:0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:#141821;color:#fff;padding:12px 20px;border-radius:14px;transition:transform .3s;z-index:9;max-width:90vw}
+#toast.on{transform:translateX(-50%)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.card{padding:14px}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:64px 18px 1fr}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.dash{border:2px solid var(--blue)}.lvl{font:700 clamp(26px,5vw,38px) "Readex Pro";color:var(--blt)}
+.dcols{margin-top:14px}.dcols>div{background:var(--soft);border-radius:14px;padding:10px 14px}.dcols h3{margin:0 0 4px}.dcols ul{margin:0;padding-inline-start:18px;line-height:1.9}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.abc button{display:grid;gap:1px;padding:10px 6px;text-align:center}.abc b{font:700 24px "Readex Pro"}.abc small{font-size:12px;opacity:.85}
+.ztabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+
+/* ===== v6 design: "خط المترو" فاتح ومنظم =====
+   الفكرة: الموقع محطة مترو في برلين. كل حاجة هادية (أبيض طباشيري وأزرق الخط)،
+   والحاجة الوحيدة اللي بتلمع هي "تذكرة النهارده" الصفرا: خطوتك الجاية. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f4f7fc;--panel:#fff;--ink:#18233a;--mut:#5d6a82;--line:#dfe6f2;--blue:#2c5be6;--deep:#1e3fae;--red:#e5484d;--gold:#ffd23f;--ok:#1f9d55;--okbg:#e6f6ec;--badbg:#fdeceb;--blt:#2448c4;--soft:#ebf0fd;--ticket:#ffe27a}
+body{background:var(--bg)}
+.flag{display:none}
+header{position:sticky;top:0;z-index:8;background:#fff;color:var(--ink);padding:10px max(4vw,14px) 0;border-bottom:1px solid var(--line)}
+header h1{color:var(--ink)!important;font-size:22px!important;display:flex;align-items:center;gap:10px}header h1 span{color:var(--mut)!important}
+header h1::before{content:"U";display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--blue);color:#fff;font:700 18px "Readex Pro"}
+.top p{display:none}
+.stats{gap:6px}.stat{background:var(--soft);border-radius:999px;padding:3px 12px;min-width:0;display:flex;gap:6px;align-items:center}
+.stat b{font-size:16px;color:var(--blt)}.stat span{font-size:12px;color:var(--mut)}.stat.fire{background:#fff6d6}.stat.fire b{color:#b45309}
+nav{margin:8px auto 0;gap:4px;overflow:visible}
+nav a.nv{color:var(--mut);border-radius:12px 12px 0 0;padding:8px 14px;font-size:15px}
+nav a.nv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.nv[aria-current=page]{background:var(--bg);color:var(--blt);box-shadow:inset 0 -3px 0 var(--blue)}
+#subnav{max-width:1180px;margin:14px auto 0;padding:0 max(4vw,14px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#subnav a{flex:none;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:600;font-size:14.5px;min-height:40px;display:flex;align-items:center;gap:6px}
+#subnav a[aria-current=page]{background:var(--ink);border-color:var(--ink);color:#fff}
+#subnav a i{font-style:normal;background:var(--red);color:#fff;border-radius:9px;font-size:12px;padding:0 6px}
+main{padding-top:14px}
+.card{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+button,.btn{border-radius:12px}button.red,.btn.red{background:var(--ink)}
+button.gh,.btn.gh{background:var(--soft);color:var(--blt)}
+/* التذكرة: العنصر الوحيد اللي بيلمع */
+.dash{position:relative;background:var(--ticket);border:0;border-radius:18px;padding-top:22px}
+.dash::before,.dash::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+.dash::before{right:-11px}.dash::after{left:-11px}
+.hero-k{font:700 14px "Readex Pro";color:#6b4e00;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.hero-k::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.dash .note{color:#5b4a14}.dash .lvl{color:var(--ink)}
+#dashNext{font-size:17px;min-height:54px;padding:0 22px;background:var(--ink);box-shadow:0 4px 0 #0a1222}
+#dashNext:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1222}
+.dash .bar{background:rgba(24,35,58,.12)}.dash .bar i{background:var(--ink)}
+.dcols>div{background:rgba(255,255,255,.6)!important}
+.guide{margin-top:14px;background:#fff;border-top:2px dashed rgba(24,35,58,.25);border-radius:0 0 14px 14px;padding:12px 16px}.guide ol{margin:6px 0 10px;padding-inline-start:20px;line-height:1.9}
+.metro{background:var(--deep)}
+.bar{background:#e6ebf4}.bar i{background:var(--blue)}
+.unit{border-radius:14px;background:#fff}.unit.cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fffbea}.unit.ok{border-color:var(--ok);background:#f3fbf6}
+details{background:#fff;border-radius:12px}
+.opt{border-radius:12px}
+@media(max-width:760px){
+ header{padding-bottom:8px;position:static}.stats{width:100%;justify-content:space-between}.stat span{display:none}
+ nav#nav{position:fixed;bottom:0;left:0;right:0;margin:0;z-index:9;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ nav a.nv{flex-direction:column;gap:2px;font-size:11.5px;padding:6px 2px;border-radius:12px;justify-content:center;position:relative}
+ nav a.nv[aria-current=page]{background:var(--soft);box-shadow:none}
+ nav a.nv i{position:absolute;top:2px;left:18%}
+ main{padding-bottom:96px}#toast{bottom:84px}
+ #dashNext{width:100%;justify-content:center;margin-top:6px}
+ .dcols{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}.dcols>div{padding:8px}.dcols h3{font-size:14px}.dcols ul{font-size:12.5px;line-height:1.6;padding-inline-start:14px}
+ .lvl{font-size:24px}
+ #sStreak::before{content:'🔥 '}#sXp::before{content:'⭐ '}#sDue::before{content:'🔁 '}#sWords::before{content:'📚 '}
+}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<header>
+ <div class="top">
+  <div><h1 style="color:#fff;margin:0">دويتش هاوس <span class="ltr" style="font-size:.6em;color:#c9d8fb">Deutsch-Haus</span></h1><p id="hello">كل اللي محتاجه عشان تتعلم ألماني، في مكان واحد ومجاني.</p></div>
+  <div class="stats">
+   <div class="stat fire"><b id="sStreak">0</b><span>يوم ورا بعض</span></div>
+   <div class="stat"><b id="sXp">0/50</b><span>نقاط النهارده</span></div>
+   <div class="stat"><b id="sDue">0</b><span>مراجعة مستنياك</span></div>
+   <div class="stat"><b id="sWords">0</b><span>كلمة اتعلمتها</span></div>
+  </div>
+ </div>
+ <nav id="nav"></nav>
+</header>
+<div id="subnav" hidden></div>
+<main>
+<!-- TODAY -->
+<section class="view" id="v-today">
+ <div class="card dash" id="dash"></div>
+ <div class="card metro">
+  <div class="row" style="justify-content:space-between"><h2 id="metroTitle">خط U1: من الصفر لـ B1</h2><span class="note" id="todayDate"></span></div>
+  <div class="fig"><svg id="metroSvg" aria-label="خريطة المنهج"></svg></div>
+  <div class="legend"><span><b style="background:#ffcc00"></b>القطر = إنت</span><span><b style="background:#fff"></b>محطة خلصت</span><span><b style="background:#e2001a"></b>A1</span><span><b style="background:#3b8be0"></b>A2</span><span><b style="background:#e0a800"></b>B1</span></div>
+  <p class="note" id="metroTxt" style="margin-top:8px"></p>
+ </div>
+ <div class="g2">
+  <div class="card">
+   <div class="row" style="justify-content:space-between"><h2>خطة النهارده</h2><span class="pill" id="planPct"></span></div>
+   <p class="note">الموقع بيعمل الخطة لوحده حسب مستواك. كل خطوة بتتعلّم "خلصت" أوتوماتيك لما تعملها.</p>
+   <div class="bar" style="margin-bottom:12px"><i id="goalBar"></i></div>
+   <div class="plan" id="plan"></div>
+  </div>
+  <div>
+   <div class="card" id="wordDay"></div>
+   <div class="card">
+    <h3>ذاكرت برّه الموقع؟</h3>
+    <p class="note">فيديو على يوتيوب، Tandem، كورس... سجّل الدقايق عشان التقرير يبقى حقيقي.</p>
+    <div class="row"><input id="extraMin" type="number" min="0" max="600" inputmode="numeric" placeholder="عدد الدقايق" style="width:140px"><select id="extraKind" style="width:auto"><option value="video">فيديو / مسلسل</option><option value="talk">كلام مع حد</option><option value="course">كورس / كتاب</option></select><button id="extraSave">سجّل</button></div>
+    <p class="note" id="timeToday" style="margin-top:8px"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ZERO -->
+<section class="view" id="v-zero">
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><h2>المرحلة صفر: قبل أول محطة</h2><span id="zState"></span></div>
+  <p class="note">هنا بتتعلم تقرا الألماني: الحروف، الأصوات اللي بتفرق، وأول 10 كلمات. خلّصها في يومين تلاتة وبعدين اعمل الاختبار.</p>
+  <div class="row ztabs"><button class="gh" data-zt="abc">1. الحروف</button><button class="gh" data-zt="snd">2. الأصوات المهمة</button><button class="gh" data-zt="first">3. أول 10 كلمات</button><button class="gh" data-zt="test">4. الاختبار</button></div>
+ </div>
+ <div class="card" id="zBody"></div>
+</section>
+
+<!-- PATH -->
+<section class="view" id="v-path">
+ <div id="pathList">
+  <div class="card"><h2>المنهج: خط المترو بتاعك</h2><p class="note">كل درس فيه: كلمات بصورة وصوت ← تمارين تفاعلية ← نصيحة قواعد بالعربي ← فيديوهات. لما تخلص التمرين بـ 70% أو أكتر الدرس بيتقفل والكلمات بتدخل المراجعة الذكية.</p></div>
+  <div class="units" id="units"></div>
+ </div>
+ <div id="lessonView" hidden>
+  <div class="card">
+   <div class="row" style="justify-content:space-between"><button class="gh" id="backPath">رجوع للمنهج</button><span class="pill" id="lsLv"></span></div>
+   <h2 id="lsTitle" style="margin-top:10px"></h2><p id="lsGoal" class="note"></p>
+   <div class="row"><button id="playAll">اسمع الكلمات كلها</button><label class="row note"><input type="checkbox" id="slow" style="width:20px;min-height:20px"> صوت بطيء</label><button class="red" id="startPractice">ابدأ التمرين</button><button class="gh" id="stTest">اختبار المحطة (قراءة، استماع، نطق)</button></div>
+  </div>
+  <div class="card"><h3>الكلمات</h3><div class="words" id="lsWords"></div></div>
+  <div class="g2">
+   <div class="card"><h3>قاعدة الدرس</h3><div id="lsGram"></div></div>
+   <div class="card"><h3>فيديوهات الدرس</h3><div class="plan" id="lsVids"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- SESSION (shared) -->
+<section class="view" id="v-session">
+ <div class="card sess">
+  <div class="row" style="justify-content:space-between"><button class="gh" id="quitS">خروج</button><b id="sTitle"></b><span class="note" id="sCount"></span></div>
+  <div class="bar" style="margin:12px 0"><i id="sBar"></i></div>
+  <div class="qbox" id="qbox"></div>
+  <div class="fb" id="sFb"></div>
+  <div class="row" style="margin-top:12px;justify-content:flex-end"><button id="sCheck" disabled>اتأكد</button></div>
+ </div>
+</section>
+
+<!-- REVIEW -->
+<section class="view" id="v-review">
+ <div class="g2">
+  <div class="card">
+   <div class="row" style="justify-content:space-between"><h2>المراجعة الذكية</h2><span class="pill" id="rvInfo"></span></div>
+   <p class="note">زي Anki: كل كلمة بترجعلك قبل ما تنساها بالظبط. لو قلت "سهل" هتغيب أيام أكتر، لو "تاني" هترجع النهارده.</p>
+   <div id="rvBox"></div>
+   <h3 style="margin-top:18px">قاموسي</h3>
+   <div class="row"><input id="bankQ" placeholder="دوّر بالألماني أو العربي" style="flex:1"><select id="bankF" style="width:auto"><option value="all">الكل</option><option value="hard">الصعبة</option><option value="new">الجديدة</option><option value="strong">الثابتة</option></select><button class="gh" id="ankiExp">تصدير لـ Anki</button></div>
+   <div id="wbank" class="scroll" style="max-height:380px;overflow:auto;margin-top:8px"></div>
+  </div>
+  <div>
+   <div class="card">
+    <h3>وضع الأوتوبيس (صوت بس)</h3>
+    <p class="note">للمترو أو المشي: الموقع يقول الكلمة بالألماني، يسكت ثانيتين تفتكر فيهم، يقول المعنى، ويعيد الألماني. بدون ما تبص للشاشة.</p>
+    <div class="row"><button id="busGo">شغّل</button><button class="gh" id="busStop">وقّف</button></div>
+    <p class="de" id="busNow" style="margin-top:8px;min-height:30px"></p>
+   </div>
+   <div class="card">
+    <h3>زوّد كلمة من عندك</h3>
+    <p class="note">كلمة سمعتها في فيلم أو من صاحبك؟ زوّدها وهتدخل المراجعة.</p>
+    <div class="row"><input id="cDe" dir="ltr" placeholder="die Wohnung"><input id="cAr" placeholder="الشقة"><input id="cEx" dir="ltr" placeholder="جملة مثال (اختياري)"><button id="cAdd">زوّد</button></div>
+    <p class="note" id="cInfo"></p>
+   </div>
+   <div class="card">
+    <h3>دوّر على كلمة</h3>
+    <p class="note">أي كلمة مش فاهمها: قاموس عربي، جمل حقيقية، ونطق ناس ألمان.</p>
+    <div class="row"><input id="dictIn" dir="ltr" placeholder="Wohnung" style="flex:1"><button class="gh" id="dictSay">اسمع</button></div>
+    <div class="plan" id="dictOut" style="margin-top:8px"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- LISTEN -->
+<section class="view" id="v-listen">
+ <div class="g2">
+  <div class="card"><h2>مكتبة السماع والأفلام</h2><p class="note">مرتبة من الأسهل للأصعب. بعد كل فيديو دوس "شفته" واكتب كلمة جديدة سمعتها: هتدخل المراجعة لوحدها.</p><div id="lib"></div></div>
+  <div>
+   <div class="card">
+    <h3>إملاء (Diktat)</h3>
+    <p class="note">اسمع الجملة واكتبها زي ما سمعتها. ده أقوى تمرين للودن.</p>
+    <div class="row"><button id="dkPlay">اسمع</button><button class="gh" id="dkSlow">أبطأ</button><button class="gh" id="dkNew">جملة تانية</button></div>
+    <input id="dkIn" dir="ltr" style="margin-top:8px" placeholder="اكتب اللي سمعته…"><div class="row" style="margin-top:8px"><button id="dkCheck">صحّح</button></div>
+    <p id="dkRes"></p>
+   </div>
+   <div class="card">
+    <h3>مدرّب الأرقام</h3>
+    <p class="note">الأرقام الألماني بتتقال بالمقلوب (21 = واحد و عشرين). اسمع واكتب الرقم.</p>
+    <div class="row"><select id="nRange" style="width:auto"><option value="20">0 لـ 20</option><option value="100" selected>0 لـ 100</option><option value="1000">0 لـ 1000</option></select><button id="nPlay">اسمع رقم</button><input id="nIn" inputmode="numeric" style="width:120px" placeholder="الرقم"><button class="gh" id="nCheck">صحّح</button></div>
+    <p id="nRes"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SPEAK -->
+<section class="view" id="v-speak">
+ <div class="g2">
+  <div class="card">
+   <h2>النطق والـ Shadowing</h2>
+   <p class="note">Shadowing يعني تسمع الجملة وتقولها وراها فورًا بنفس اللحن. لو المتصفح بيدعم الميكروفون هيقيّمك بالنسبة المئوية.</p>
+   <div class="row"><select id="shLesson" style="width:auto"></select></div>
+   <div class="flash" style="margin-top:12px"><div class="de" id="shT"></div><div class="note" id="shN"></div></div>
+   <div class="row" style="margin-top:10px;justify-content:center"><button id="shListen">اسمع</button><button class="red" id="shMic">سجّل صوتك</button><button class="gh" id="shNext">الجملة اللي بعدها</button></div>
+   <p id="shRes" style="text-align:center"></p>
+   <div id="shSelf" class="row" style="justify-content:center" hidden><span class="note">الميكروفون مش متاح هنا. قيّم نفسك بصراحة:</span><button class="gh" data-self="40">لسه</button><button class="gh" data-self="70">قريب</button><button class="ok" data-self="95">زيه بالظبط</button></div>
+  </div>
+  <div class="card"><h2>مشاكل النطق عند العرب</h2><p class="note">الأصوات دي مش موجودة في العربي أو بنلخبطها. دوس على كل كلمة واسمع الفرق.</p><div id="pit"></div></div>
+ </div>
+</section>
+
+<!-- CHAT -->
+<section class="view" id="v-chat">
+ <div class="g2">
+  <div>
+   <div class="card">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">المدرّس الذكي</h3><span class="pill" id="aiState"></span></div>
+    <p class="note">مدرّس بيكلمك ألماني على قد مستواك ويصحح كل رسالة بالعربي. شغال بمفتاح Gemini مجاني بتاعك (المفتاح بيتحفظ في متصفحك بس).</p>
+    <details id="aiSetup"><summary>تشغيل المدرّس (مرة واحدة، دقيقتين)</summary>
+     <ol style="padding-inline-start:20px;margin:6px 0">
+      <li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> وادخل بحساب جوجل.</li>
+      <li>دوس <b>Create API key</b> وانسخ المفتاح (بيبدأ بـ AIza).</li>
+      <li>الصقه هنا ودوس حفظ. مجاني ومن غير فيزا.</li>
+     </ol>
+     <div class="row"><input id="aiKey" type="password" dir="ltr" placeholder="AIza…" autocomplete="off" style="flex:1"><button id="aiSave">حفظ</button><button class="gh" id="aiDel">امسح المفتاح</button></div>
+     <div class="row" style="margin-top:6px"><label class="note">الموديل</label><input id="aiModel" dir="ltr" value="gemini-flash-latest" style="flex:1"></div>
+     <p class="note">المجاني ليه حد: حوالي 5 لـ 15 رسالة في الدقيقة وعدد محدود في اليوم. لو وقف، استنى دقيقة. المفتاح عمره ما بيتبعت لحد غير جوجل، ومش بيدخل في النسخة الاحتياطية.</p>
+    </details>
+    <div class="row" style="margin:8px 0"><select id="aiMode" style="width:auto;flex:1"><option value="chat">دردشة: يكلمني ويصححلي</option><option value="role">تمثيل موقف (مصلحة، شقة، بنك)</option><option value="work">شغلي: مشتريات وSAP</option><option value="correct">صحح نص كتبته</option><option value="explain">اشرحلي قاعدة أو كلمة</option></select><select id="aiLv" style="width:auto"><option>A1</option><option>A2</option><option>B1</option></select></div>
+    <div class="msgs" id="aiBox" style="max-height:360px"></div>
+    <div class="row" style="margin-top:8px"><button class="red ic" id="aiMic" aria-label="اتكلم">🎤</button><input id="aiIn" dir="auto" placeholder="اكتب بالألماني (أو اسأل بالعربي)" style="flex:1"><button id="aiGo">ابعت</button></div>
+    <div class="row" style="margin-top:6px"><button class="gh" id="aiNew">محادثة جديدة</button><button class="gh" id="aiCopy">مفيش مفتاح؟ انسخها لـ Claude</button></div>
+    <details style="margin-top:8px"><summary>أوامر جاهزة تنسخها لـ Claude أو أي شات بوت</summary><div id="prompts"></div></details>
+   </div>
+   <div class="card">
+   <h2>حوارات تمثيلية</h2>
+   <p class="note">إنت بتلعب دور حقيقي في موقف في ألمانيا. الطرف التاني بيتكلم، وإنت ترد بصوتك أو بالكتابة.</p>
+   <div class="row" id="scen" style="margin-bottom:12px"></div>
+   <div class="msgs" id="chatBox"></div>
+   <div id="turn" style="margin-top:10px"></div>
+  </div>
+  </div>
+  <div>
+   <div class="card">
+    <h3>اتكلم مع ألمان حقيقيين</h3>
+    <p class="note">ألمان بيتعلموا عربي أو بيساعدوا المتعلمين، مجانًا. الأفضل: مكالمة 30 دقيقة، 15 ألماني و15 عربي.</p>
+    <div class="plan" id="comm"></div>
+    <h3 style="margin-top:12px">خطة المكالمة حسب مستواك</h3><div id="script"></div>
+    <h3 style="margin-top:12px">رسايل جاهزة</h3><div id="openers"></div>
+    <h3 style="margin-top:12px">سجّل مكالمة أو شات</h3>
+    <div class="row"><select id="tkWhere" style="width:auto"><option>Tandem</option><option>HelloTalk</option><option>Discord</option><option>ConversationExchange</option><option>وجهًا لوجه</option></select><input id="tkMin" type="number" min="1" max="300" inputmode="numeric" placeholder="دقايق" style="width:100px"><input id="tkNote" placeholder="اتعلمت إيه؟ (كلمة أو غلطة)" style="flex:1 1 220px"><button id="tkSave">سجّل</button></div>
+    <div id="tkLog" style="margin-top:8px"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WRITE -->
+<section class="view" id="v-write">
+ <div class="g2">
+  <div class="card">
+   <h2>الكتابة مع تصحيح</h2>
+   <div class="row"><select id="wTask" style="width:auto;flex:1"></select></div>
+   <div id="wInfo" style="margin:10px 0"></div>
+   <textarea id="wText" dir="ltr" placeholder="اكتب بالألماني هنا…" spellcheck="true" lang="de"></textarea>
+   <div class="row" style="margin-top:8px;justify-content:space-between"><span class="note" id="wCount">0 كلمة</span><div class="row"><button class="gh" id="wModel">ورّيني إجابة نموذجية</button><button class="gh" id="wAI">المدرّس الذكي</button><button id="wCheck">صحّح</button></div></div>
+   <div id="wRes" style="margin-top:10px"></div>
+  </div>
+  <div>
+   <div class="card"><h3>قائمة المراجعة</h3><p class="note">بتتعلّم لوحدها وانت بتكتب.</p><div id="wList"></div></div>
+   <div class="card"><h3>كتاباتك القديمة</h3><div id="wHist"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- GRAMMAR -->
+<section class="view" id="v-prac">
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><h2>الممارسة والتدريب</h2><span id="prState"></span></div>
+  <p class="note">أفلام ومسلسلات وأغاني ألماني مرتبة بالمستوى. كل أغنية معاها كلماتها المهمة بالصوت والمعنى، وتمرين، وتقدر تضيفها للمراجعة.</p>
+  <div class="row"><button data-pt="watch">أفلام ومسلسلات</button><button class="gh" data-pt="songs">أغاني</button><button class="gh" data-pt="how">إزاي أستفيد؟</button></div>
+  <div class="row" id="prLv" style="margin-top:8px"></div>
+ </div>
+ <div id="prBody"></div>
+</section>
+<section class="view" id="v-grammar">
+ <div class="g2">
+  <div class="card"><h2>القواعد ببساطة</h2><div class="row" style="margin-bottom:10px"><button class="red" id="gdGo">تمرين قواعد (10 أسئلة)</button></div><div id="gram"></div></div>
+  <div>
+   <div class="card">
+    <h3>مصرّف الأفعال</h3>
+    <p class="note">اكتب أي فعل في المصدر (زي machen أو fahren) وشوف تصريفه في المضارع.</p>
+    <div class="row"><input id="vIn" dir="ltr" placeholder="machen" style="flex:1"><button id="vGo">صرّف</button></div>
+    <div id="vOut" style="margin-top:10px"></div>
+   </div>
+   <div class="card">
+    <h3>لعبة der · die · das</h3>
+    <p class="note">60 ثانية. كل اسم يطلع، اختار أداته بسرعة. الألوان هتفضل في دماغك: أزرق der، أحمر die، أخضر das.</p>
+    <div class="flash" style="min-height:150px"><div class="de" id="agW">اضغط ابدأ</div><div class="note" id="agM"></div></div>
+    <div class="row" style="margin-top:10px;justify-content:center"><button style="background:#0a4aa6" data-ag="der" disabled>der</button><button class="red" data-ag="die" disabled>die</button><button class="ok" data-ag="das" disabled>das</button></div>
+    <div class="row" style="margin-top:10px;justify-content:space-between"><button class="gh" id="agGo">ابدأ</button><b id="agS"></b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- EXAM -->
+<section class="view" id="v-exam">
+ <div class="g2">
+  <div class="card">
+   <h2>الامتحان الشهري</h2>
+   <p class="note">20 سؤال من كل اللي اتعلمته: معنى، سماع، أدوات، وترتيب جمل. لو جبت 70% أو أكتر، تبقى جاهز للمستوى اللي بعده.</p>
+   <div class="row"><button class="red" id="exGo">ابدأ الامتحان</button><button class="gh" id="plGo">حدد مستواك (15 سؤال)</button><button class="gh" id="exLv">اختبار مستوى: قراءة واستماع ونطق</button></div>
+   <p class="note" style="margin-top:6px">"حدد مستواك" لو كنت عارف ألماني قبل كده: بيقفل المحطات اللي إنت عارفها.</p>
+   <div id="exHist" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+   <h2>تجهيز Goethe A1 (Start Deutsch 1)</h2>
+   <div id="goethe"></div>
+   <div class="row" style="margin-top:10px"><button id="gHoer">تجربة Hören (سماع)</button><button id="gLes">تجربة Lesen (قراءة)</button></div>
+  </div>
+</div>
+ </div>
+</section>
+
+<!-- STORIES -->
+<section class="view" id="v-stories">
+ <div class="g2">
+  <div class="card"><h2>القصص</h2><p class="note">قصص قصيرة عن أحمد في ألمانيا، بتتفتح مع المحطات. اسمع، اقرا، وجاوب. دوس على أي جملة عشان تسمعها لوحدها.</p><div class="plan" id="stList"></div></div>
+  <div class="card" id="stBox"><p class="note">اختار قصة.</p></div>
+ </div>
+</section>
+
+<!-- FEATURES -->
+<section class="view" id="v-features">
+ <div class="card"><h2>كل المميزات: إيه اللي موجود وإيه المستحيل مجانًا</h2><p class="note">✓ موجودة في الموقع · ≈ نسخة مجانية قريبة · ✗ مستحيلة مجانًا (ومعاها أحسن بديل مجاني)</p><div class="scroll"><table class="stack" id="cover"></table></div></div>
+</section>
+
+<!-- LIFE -->
+<section class="view" id="v-life">
+ <div class="g2">
+  <div class="card"><h2>طريقك لألمانيا خطوة بخطوة</h2><p class="note">الخطة المقترحة من أول يوم لحد ما تشتغل هناك. التواريخ تقريبية وبتتظبط حسب سرعتك.</p><div class="timeline" id="road"></div></div>
+  <div>
+   <div class="card"><h3>جمل هتحتاجها أول أسبوع هناك</h3><div id="phr"></div></div>
+   <div class="card"><h3>مواقع رسمية (دايمًا اتأكد منها)</h3><div class="plan" id="offi"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="view" id="v-progress">
+ <div class="card"><h2>تقدمك</h2><div class="kp" id="kp"></div></div>
+ <div class="g2">
+  <div class="card"><h3>النقاط آخر 14 يوم</h3><div class="bars" id="xpBars"></div><p class="note">الأحمر = يوم وصلت فيه لهدفك.</p><h3 style="margin-top:14px">خريطة الأيام (آخر 8 أسابيع)</h3><div class="heat" id="heat"></div></div>
+  <div class="card"><h3>الدوري بتاعك</h3><div id="league"></div><h3 style="margin-top:14px">مهاراتك الأربعة</h3><div id="skills"></div><h3 style="margin-top:14px">الأوسمة</h3><div class="badges" id="badges"></div></div>
+ </div>
+ <div class="g2">
+  <div class="card">
+   <h3>تقرير الأسبوع (ابعته كل جمعة)</h3>
+   <pre id="report" style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:12px;font:15px/1.8 'IBM Plex Sans Arabic'"></pre>
+   <label class="note">أصعب حاجة الأسبوع ده:</label><input id="hard" placeholder="مثلًا: der die das">
+   <div class="row" style="margin-top:8px"><button id="copyRep">انسخ التقرير</button></div>
+  </div>
+  <div class="card">
+   <h3>الإعدادات والنسخة الاحتياطية</h3>
+   <div class="row"><label class="note" style="width:150px">هدف النقاط اليومي</label><select id="goalSel" style="width:auto"><option value="30">30 (خفيف)</option><option value="50">50 (عادي)</option><option value="80">80 (جاد)</option><option value="120">120 (مكثف)</option></select></div>
+   <div class="row" style="margin-top:8px"><label class="note" style="width:150px">صوت الألماني</label><select id="voiceSel" style="width:auto;flex:1"></select></div>
+   <div class="row" style="margin-top:8px"><label class="note" style="width:150px">تذكير يومي</label><input type="time" id="remT" value="20:00" style="width:auto"><button class="gh" id="remGo">ضيفه للتقويم</button></div>
+   <div class="row" style="margin-top:8px"><label class="note" style="width:150px">بداية الخطة</label><input type="date" id="startD" style="width:auto"></div>
+   <p class="note" style="margin-top:12px">تقدمك محفوظ في المتصفح ده بس. خد نسخة كل أسبوع:</p>
+   <div class="row"><button id="expCopy">انسخ النسخة</button><button class="gh" id="expFile">نزّل ملف</button><label class="btn gh">استرجع من ملف<input type="file" id="impFile" accept=".json,application/json" hidden></label></div>
+   <textarea id="impTxt" dir="ltr" style="min-height:70px;margin-top:8px" placeholder="أو الصق النسخة هنا ودوس استرجع"></textarea>
+   <button class="gh" id="impGo" style="margin-top:6px">استرجع من النص</button>
+  </div>
+ </div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app2b.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+<script src="app5.js"></script>
+<script src="v5.js"></script>
+<script src="practice.js"></script>
+<script src="grammar.js"></script>
+<script src="ui.js"></script>
+</body></html>
