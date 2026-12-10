@@ -28,7 +28,7 @@ const css=document.createElement('style');css.textContent=`
 
 /* رحلة كل محطة بالترتيب اللي أحمد طلبه: حروف وأصوات ← كلمات ← قواعد مربوطة ← أغنية أو فيلم ← اختبار */
 const KEYS=['abc','lesson','grammar','practice'];
-function jr(){let ci=curIdx();if(S.jr&&S.jr.i>ci&&S.jr.i<L.length)ci=S.jr.i;
+function jr(){let ci=curIdx();if(S.jr&&S.jr.i<L.length){const j=S.jr.i,ok=S.st&&S.st[j]&&S.st[j].p>=70;if(j>ci||(j<ci&&!ok))ci=j}/* المرشد مايعدّيش المحطة غير بعد اختبارها */
  if(!S.jr||S.jr.i!==ci){S.jr={i:ci,b:Object.fromEntries(KEYS.map(k=>[k,tot(k)])),m:[0,0,0,0,0],d0:TODAY};save()}return S.jr}
 function steps(){const J=jr(),ci=J.i,l=L[ci],g=typeof GTL!=='undefined'&&GTL[ci],gt=typeof GT!=='undefined'&&GT[ci],st=S.st&&S.st[ci];
  const auto=k=>tot(k)>J.b[k];
