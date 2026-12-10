@@ -33,4 +33,4 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 head();go(location.hash.slice(1)||'today');
 
 /* المميزات الجديدة (مزامنة، تذكير، محادثة صوتية، تصحيح كتابة، حوارات، امتحان Goethe) */
-{const ld=(f,n)=>{const s=document.createElement("script");s.src=f;if(n)s.onload=n;document.body.appendChild(s)};ld("plus.js?v=7",()=>ld("sync.js?v=9",()=>ld("guide.js?v=12",()=>ld("org.js?v=10",()=>ld("theme.js?v=11")))))}
+{const ld=(f,n)=>{const s=document.createElement("script");s.src=f;if(n)s.onload=n;document.body.appendChild(s)};ld("plus.js?v=7",()=>ld("sync.js?v=9",()=>ld("guide.js?v=12",()=>ld("org.js?v=10",()=>ld("theme.js?v=11",()=>ld("plan.js?v=13"))))))}
