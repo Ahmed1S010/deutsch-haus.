@@ -1,5 +1,5 @@
-const C='de-hub-v10';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./app1.js','./app2.js','./app2b.js','./app3.js','./app4.js','./app5.js','./v5.js','./practice.js','./grammar.js','./ui.js','./plus.js?v=7','./sync.js?v=9','./guide.js?v=8','./org.js?v=10','./manifest.json','./icon.svg'])));self.skipWaiting()});
+const C='de-hub-v11';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./app1.js','./app2.js','./app2b.js','./app3.js','./app4.js','./app5.js','./v5.js','./practice.js','./grammar.js','./ui.js','./plus.js?v=7','./sync.js?v=9','./guide.js?v=8','./org.js?v=10','./theme.js?v=11','./manifest.json','./icon.svg'])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='dh-state').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||(u.origin!==location.origin&&!/fonts\.g/.test(u.host)))return;
  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});

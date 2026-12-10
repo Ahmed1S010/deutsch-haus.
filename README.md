@@ -7,7 +7,7 @@
 
 ## ترتيب تحميل الملفات
 index.html بيحمّل: app1 → app2 → app2b → app3 → app4 → app5 → v5 → practice → grammar → ui.js
-وبعدين ui.js بيحمّل: plus.js → sync.js → guide.js → org.js
+وبعدين ui.js بيحمّل: plus.js → sync.js → guide.js → org.js → theme.js
 
 | الملف | بيعمل إيه |
 |---|---|
@@ -15,6 +15,7 @@ index.html بيحمّل: app1 → app2 → app2b → app3 → app4 → app5 → 
 | sync.js | المزامنة أونلاين مع Supabase (مفتاح publishable بس) |
 | guide.js | المرشد: "إنت في الخطوة كذا من 5" بالترتيب: حروف ← كلمات ← قواعد ← أغنية/فيلم ← اختبار |
 | org.js | تنظيم الصفحات: أقسام النهارده، "في الصفحة دي"، تقسيم المحطات بالمستوى |
+| theme.js | ألوان هادية لخريطة المترو |
 | sw.js | التشغيل من غير نت والتذكير اليومي |
 | setup/supabase-setup.sql | الجدول والدالتين بتوع المزامنة |
 
